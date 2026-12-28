@@ -1,5 +1,5 @@
 pub struct Todo {
-    id: usize,
+    pub id: usize,
     title: String,
     description: String,
     priority: usize,

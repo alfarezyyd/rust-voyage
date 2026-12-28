@@ -1,17 +1,17 @@
-use crate::todo::{Todo};
+use crate::todo::Todo;
 
 pub struct Container {
     todos: Vec<Todo>,
 }
 
 impl Container {
-    pub fn new() -> Self{
+    pub fn new() -> Self {
         Container {
-            todos: Vec::<Todo>::new()
+            todos: Vec::<Todo>::new(),
         }
     }
 
-    pub  fn add(&mut self, new_todo: Todo){
+    pub fn add(&mut self, new_todo: Todo) {
         self.todos.push(new_todo)
     }
 
@@ -21,5 +21,17 @@ impl Container {
             println!("{}", item.description());
         }
     }
-    
+
+    pub fn get_index(&self, id: usize) -> Option<usize> {
+        for (index, todo) in self.todos.iter().enumerate() {
+            if todo.id == id {
+                return Some(index);
+            }
+        }
+        return None;
+    }
+
+    pub fn update(&mut self, id: usize, new_todo: Todo) {
+        self.todos[id] = new_todo
+    }
 }
