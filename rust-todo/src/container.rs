@@ -34,4 +34,17 @@ impl Container {
     pub fn update(&mut self, id: usize, new_todo: Todo) {
         self.todos[id] = new_todo
     }
+
+    pub fn delete(&mut self, id: usize) {
+        let index = self.get_index(id);
+        match index {
+            Some(id) => {
+                let deleted_member = self.todos.remove(id);
+                println!("{} successfully deleted", deleted_member.title())
+            }
+            None => {
+                println!("Data not found")
+            }
+        }
+    }
 }

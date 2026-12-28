@@ -32,22 +32,8 @@ fn main() {
                 println!("Success add todo!");
                 counter += 1;
             }
-            "3" => {
-                let mut id: String = String::new();
-                print!("Input number of todo: ");
-                io::stdout().flush().unwrap();
-                io::stdin()
-                    .read_line(&mut id)
-                    .expect("failed to read input");
-                let parsed_id = match id.trim().parse::<usize>() {
-                    Ok(value) => value,
-                    Err(_) => {
-                        println!("Please enter a valid number");
-                        return;
-                    }
-                };
-
-                match todo_container.get_index(parsed_id) {
+            "3" => match read_todo_id() {
+                Some(parsed_id) => match todo_container.get_index(parsed_id) {
                     Some(todo_id) => {
                         let (new_todo_title, new_todo_description) = read_todo();
                         todo_container.update(
@@ -58,9 +44,15 @@ fn main() {
                     None => {
                         println!("Todo with id {} not found", parsed_id)
                     }
+                },
+                None => {}
+            },
+            "4" => match read_todo_id() {
+                Some(parsed_id) => {
+                    todo_container.delete(parsed_id);
                 }
-            }
-            "4" => {}
+                None => {}
+            },
             "5" => is_exit = true,
             other => {
                 println!("{} is not valid input", other)
@@ -83,4 +75,14 @@ fn read_todo() -> (String, String) {
         .read_line(&mut new_todo_description)
         .expect("failed to read line");
     return (new_todo_title, new_todo_description);
+}
+
+fn read_todo_id() -> Option<usize> {
+    let mut id: String = String::new();
+    print!("Input number of todo: ");
+    io::stdout().flush().unwrap();
+    io::stdin()
+        .read_line(&mut id)
+        .expect("failed to read input");
+    return id.trim().parse::<usize>().ok();
 }
