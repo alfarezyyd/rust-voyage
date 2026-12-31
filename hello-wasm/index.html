@@ -1,20 +1,21 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html>
-<head>
-    <meta charset="UTF-8">
-    <title>Rust WebAssembly</title>
-</head>
-<body>
-    <h1>Rust + WebAssembly</h1>
+  <body>
+    <h1>Direct WebAssembly API</h1>
 
     <script type="module">
-        import init, { greet, add } from "./pkg/hello_wasm.js";
+      const response = await fetch(
+        "./target/wasm32-unknown-unknown/release/hello_wasm.wasm",
+      );
 
-        await init();
+      const bytes = await response.arrayBuffer();
 
-        console.log(greet("Rust"));
-        console.log("10 + 20 =", add(10, 20));
+      const result = await WebAssembly.instantiate(bytes, {});
+      const wasm = result.instance;
+
+      console.log(wasm.exports.add_without_bindgen(10, 20));
+
+      console.log(wasm.exports.add_without_bindgen(10, 20));
     </script>
-</body>
+  </body>
 </html>
